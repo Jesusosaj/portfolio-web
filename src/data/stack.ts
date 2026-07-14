@@ -1,0 +1,16 @@
+export const stackItems = [
+    { name: ".NET", logo: "/images/stack/net.png", group: "Backend" },
+    { name: "Docker", logo: "/images/stack/docker.jpeg", group: "DevOps y nube" },
+    { name: "Kubernetes", logo: "/images/stack/kubernetes.png", group: "DevOps y nube" },
+    { name: "PL-SQL", logo: "/images/stack/plsql.svg", group: "Base de Datos" },
+    { name: "C#", logo: "/images/stack/csharp.png", group: "Backend" },
+    { name: "Java Springboot", logo: "/images/stack/springboot.png", group: "Backend" },
+    { name: "Azure DevOps", logo: "/images/stack/azure.png", group: "DevOps y nube" },
+    { name: "Sql Server", logo: "/images/stack/sqlserver.png", group: "Base de Datos" },
+    { name: "PostgreSQL", logo: "/images/stack/postgresql.webp", group: "Base de Datos" },
+    { name: "Jasper Reports", logo: "/images/stack/jasper.png", group: "Otros" },
+    { name: "Angular", logo: "/images/stack/angular.png", group: "Frontend" },
+    { name: "React", logo: "/images/stack/react.webp", group: "Frontend" },
+    { name: "Flutter", logo: "/images/stack/flutter.webp", group: "Frontend" },
+    { name: "Git", logo: "/images/stack/git.svg", group: "Otros" },
+];
