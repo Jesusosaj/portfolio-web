@@ -5,6 +5,7 @@ import GitHub from "@/components/icons/Github";
 import LinkedIn from "@/components/icons/LinkedIn";
 import { useLang } from "@/context/LangContext";
 import { contactContent } from "@/data/contact";
+import { useState } from "react";
 
 function IconMail() {
   return (
@@ -36,6 +37,27 @@ const inputClass = "w-full px-3 py-2.5 rounded-lg border border-[var(--border)] 
 export default function ContactSection() {
   const { lang } = useLang();
   const c = contactContent[lang];
+
+  const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
+  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    setForm({ ...form, [e.target.name]: e.target.value });
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setStatus("loading");
+    const res = await fetch("/api/send", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(form),
+    });
+    const newStatus = res.ok ? "success" : "error";
+    setStatus(newStatus);
+    if (res.ok) setForm({ name: "", email: "", subject: "", message: "" });
+    setTimeout(() => setStatus("idle"), 4000);
+  };
 
   return (
     <section id="contact" className="py-20">
@@ -91,35 +113,43 @@ export default function ContactSection() {
           </div>
 
           {/* Columna derecha — Formulario */}
-          <form className="flex flex-col gap-4" onSubmit={(e) => e.preventDefault()}>
+          <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
             <div className="grid grid-cols-2 gap-3">
               <div className="flex flex-col gap-1.5">
                 <label className="text-xs text-gray-500 dark:text-gray-400">{c.form.name}</label>
-                <input type="text" placeholder="" className={inputClass} />
+                <input type="text" name="name" value={form.name} onChange={handleChange} required placeholder="" className={inputClass} />
               </div>
               <div className="flex flex-col gap-1.5">
                 <label className="text-xs text-gray-500 dark:text-gray-400">{c.form.email}</label>
-                <input type="email" placeholder="" className={inputClass} />
+                <input type="email" name="email" value={form.email} onChange={handleChange} required placeholder="" className={inputClass} />
               </div>
             </div>
 
             <div className="flex flex-col gap-1.5">
               <label className="text-xs text-gray-500 dark:text-gray-400">{c.form.subject}</label>
-              <input type="text" placeholder="" className={inputClass} />
+              <input type="text" name="subject" value={form.subject} onChange={handleChange} required placeholder="" className={inputClass} />
             </div>
 
             <div className="flex flex-col gap-1.5">
               <label className="text-xs text-gray-500 dark:text-gray-400">{c.form.message}</label>
-              <textarea rows={5} placeholder="" className={`${inputClass} resize-none`} />
+              <textarea rows={5} name="message" value={form.message} onChange={handleChange} required placeholder="" className={`${inputClass} resize-none`} />
             </div>
+
+            {status === "success" && (
+              <p className="text-sm text-green-500">Mensaje enviado correctamente.</p>
+            )}
+            {status === "error" && (
+              <p className="text-sm text-red-500">Hubo un error al enviar. Intentá de nuevo.</p>
+            )}
 
             <div className="flex justify-end">
               <button
                 type="submit"
-                className="flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#111] dark:bg-white text-white dark:text-[#111] text-sm font-medium hover:opacity-90 transition-opacity cursor-pointer"
+                disabled={status === "loading"}
+                className="flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#111] dark:bg-white text-white dark:text-[#111] text-sm font-medium hover:opacity-90 transition-opacity cursor-pointer disabled:opacity-50"
               >
                 <IconSend />
-                {c.form.submit}
+                {status === "loading" ? "Enviando..." : c.form.submit}
               </button>
             </div>
           </form>

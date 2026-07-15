@@ -30,7 +30,7 @@ export default function HeroSection() {
         {/* Hero card — full width mobile, 2/4 cols tablet, 2/4 cols desktop */}
         <Card phantom={true} className="col-span-2 xl:col-span-2 xl:row-span-3 flex flex-col md:flex-row items-center justify-center gap-4 md:gap-6 p-6 md:p-8 xl:p-10">
           <Image
-            src="/images/foto.jpeg"
+            src="/images/foto.webp"
             alt="Jesús Sosa"
             width={150}
             height={150}
@@ -196,7 +196,7 @@ export default function HeroSection() {
               </div>
               <div className="flex items-center justify-start md:justify-center md:mr-4">
                 <a
-                  href="/cv.pdf"
+                  href="/CV Jesus Sosa.pdf"
                   download
                   className="group flex items-center gap-2 px-4 py-2 bg-gradient-to-b from-[var(--inner-from)] to-[var(--inner-to)] border border-[var(--border-hover)] rounded-lg text-sm text-gray-700 dark:text-gray-300 hover:border-[var(--border-active)] hover:from-[var(--inner-hover-from)] hover:to-[var(--inner-hover-to)] hover:text-[#111] dark:hover:text-white transition-all duration-200"
                 >

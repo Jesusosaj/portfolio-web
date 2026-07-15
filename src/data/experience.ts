@@ -5,7 +5,7 @@ export const experienceItems = {
             company: "CLT S.A",
             date: "dic. 2024 - Presente",
             duration: "1 año y 8 meses",
-            logo: "/images/cltsa.jpeg",
+            logo: "/images/cltsa.webp",
             mode: "Híbrida",
             stack: [".NET", "Docker", "Kubernetes", "Azure", "Oracle PL/SQL"],
             achievements: [
@@ -23,7 +23,7 @@ export const experienceItems = {
             company: "Universidad Unida",
             date: "dic. 2023 - dic. 2024",
             duration: "1 año",
-            logo: "/images/unida.png",
+            logo: "/images/unida.webp",
             mode: "Presencial",
             stack: [".NET", "C#", "Spring Boot", "Java", "Flutter", "SQL Server", "Jasper Reports", "Dart"],
             achievements: [
@@ -40,7 +40,7 @@ export const experienceItems = {
             company: "Bjoern IT Software",
             date: "jul. 2023 - dic. 2023",
             duration: "6 meses",
-            logo: "/images/codecrafters.jpeg",
+            logo: "/images/codecrafters.webp",
             mode: "Presencial",
             stack: ["Angular", "Java", "Docker", "Payara Microservices", "PostgreSQL"],
             achievements: [
@@ -75,7 +75,7 @@ export const experienceItems = {
             company: "CLT S.A",
             date: "Dec. 2024 - Present",
             duration: "1 year and 8 months",
-            logo: "/images/cltsa.jpeg",
+            logo: "/images/cltsa.webp",
             mode: "Hybrid",
             stack: [".NET", "Docker", "Kubernetes", "Azure", "Oracle PL/SQL"],
             achievements: [
@@ -93,7 +93,7 @@ export const experienceItems = {
             company: "Universidad Unida",
             date: "Dec. 2023 - Dec. 2024",
             duration: "1 year",
-            logo: "/images/unida.png",
+            logo: "/images/unida.webp",
             mode: "On-site",
             stack: [".NET", "C#", "Spring Boot", "Java", "Flutter", "SQL Server", "Jasper Reports", "Dart"],
             achievements: [
@@ -110,7 +110,7 @@ export const experienceItems = {
             company: "Bjoern IT Software",
             date: "Jul. 2023 - Dec. 2023",
             duration: "6 months",
-            logo: "/images/codecrafters.jpeg",
+            logo: "/images/codecrafters.webp",
             mode: "On-site",
             stack: ["Angular", "Java", "Docker", "Payara Microservices", "PostgreSQL"],
             achievements: [
@@ -126,7 +126,7 @@ export const experienceItems = {
             company: "Amandau S.A",
             date: "Nov. 2022 - Dec. 2022",
             duration: "1 month",
-            logo: "/images/amandau.png",
+            logo: "/images/amandau.webp",
             mode: "On-site",
             stack: ["CAST", "Technical Support", "Maintenance", "Inventory Management"],
             achievements: [
