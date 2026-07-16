@@ -1,5 +1,6 @@
 "use client";
 
+import { useState, useEffect } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
 import { useLang } from "@/context/LangContext";
@@ -29,16 +30,52 @@ function IconExternalLink() {
   );
 }
 
+function Lightbox({ src, alt, onClose }: { src: string; alt: string; onClose: () => void }) {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
+    document.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [onClose]);
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4"
+      onClick={onClose}
+    >
+      <button
+        onClick={onClose}
+        className="absolute top-4 right-4 text-white/70 hover:text-white transition-colors"
+        aria-label="Cerrar"
+      >
+        <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+          <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+      <img
+        src={src}
+        alt={alt}
+        className="max-w-full max-h-[90vh] rounded-xl object-contain shadow-2xl"
+        onClick={(e) => e.stopPropagation()}
+      />
+    </div>
+  );
+}
+
 export default function ProjectDetailPage() {
   const { slug } = useParams<{ slug: string }>();
   const { lang } = useLang();
+  const [lightbox, setLightbox] = useState<string | null>(null);
 
   const index   = projects.findIndex((p) => p.slug === slug);
   const project = projects[index];
 
   const labels = {
-    es: { back: "Volver a proyectos", about: "Sobre el proyecto", features: "Funcionalidades clave", gallery: "Galería", details: "Detalles", role: "Rol", year: "Año", stack: "Stack", code: "Código", demo: "Ver demo" },
-    en: { back: "Back to projects",   about: "About the project", features: "Key features",          gallery: "Gallery",  details: "Details",  role: "Role", year: "Year", stack: "Stack", code: "Code",   demo: "Live demo" },
+    es: { back: "Volver a proyectos", about: "Sobre el proyecto", features: "Funcionalidades clave", gallery: "Galería", details: "Detalles", role: "Rol", year: "Año", stack: "Stack", code: "Código", demo: "Ver demo", private: "Proyecto privado", company: "Empresa" },
+    en: { back: "Back to projects",   about: "About the project", features: "Key features",          gallery: "Gallery",  details: "Details",  role: "Role", year: "Year", stack: "Stack", code: "Code",   demo: "Live demo",  private: "Private project",  company: "Company"  },
   };
   const lbl = labels[lang];
 
@@ -56,6 +93,15 @@ export default function ProjectDetailPage() {
   return (
     <div className="w-full px-4 md:px-0 md:max-w-[95%] lg:max-w-[90%] xl:max-w-[80%] mx-auto py-20">
 
+      {/* Lightbox */}
+      {lightbox && (
+        <Lightbox
+          src={lightbox}
+          alt={project.title[lang]}
+          onClose={() => setLightbox(null)}
+        />
+      )}
+
       {/* Volver */}
       <Link
         href="/projects"
@@ -68,8 +114,14 @@ export default function ProjectDetailPage() {
       </Link>
 
       {/* Imagen principal */}
-      <div className="w-full h-56 md:h-72 rounded-xl border border-[var(--border)] bg-gradient-to-b from-[var(--card-from)] to-[var(--card-to)] flex items-center justify-center mb-6">
-        <IconImage />
+      <div
+        className={`w-full h-56 md:h-72 rounded-xl border border-[var(--border)] bg-gradient-to-b from-[var(--card-from)] to-[var(--card-to)] flex items-center justify-center mb-6 overflow-hidden ${project.image ? "cursor-zoom-in" : ""}`}
+        onClick={() => project.image && setLightbox(project.image)}
+      >
+        {project.image
+          ? <img src={project.image} alt={project.title[lang]} className="w-full h-full object-cover" />
+          : <IconImage />
+        }
       </div>
 
       {/* Título + botones */}
@@ -79,24 +131,35 @@ export default function ProjectDetailPage() {
           <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">{project.description[lang]}</p>
         </div>
         <div className="flex gap-2 flex-shrink-0">
-          <a
-            href={project.github || "#"}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 px-4 py-2 rounded-lg border border-[var(--border)] bg-gradient-to-b from-[var(--inner-from)] to-[var(--inner-to)] text-sm text-gray-500 dark:text-gray-400 hover:border-[var(--border-hover)] hover:text-[#111] dark:hover:text-white transition-all duration-200"
-          >
-            <IconGitHub />
-            {lbl.code}
-          </a>
-          <a
-            href={project.demo || "#"}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 px-4 py-2 rounded-lg border border-[var(--border)] bg-gradient-to-b from-[var(--inner-from)] to-[var(--inner-to)] text-sm text-gray-500 dark:text-gray-400 hover:border-[var(--border-hover)] hover:text-[#111] dark:hover:text-white transition-all duration-200"
-          >
-            <IconExternalLink />
-            {lbl.demo}
-          </a>
+          {project.private ? (
+            <span className="flex items-center gap-2 px-4 py-2 rounded-lg border border-[var(--border)] bg-gradient-to-b from-[var(--inner-from)] to-[var(--inner-to)] text-sm text-gray-500 dark:text-gray-400">
+              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+              </svg>
+              {lbl.private}
+            </span>
+          ) : (
+            <>
+              <a
+                href={project.github || "#"}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 px-4 py-2 rounded-lg border border-[var(--border)] bg-gradient-to-b from-[var(--inner-from)] to-[var(--inner-to)] text-sm text-gray-500 dark:text-gray-400 hover:border-[var(--border-hover)] hover:text-[#111] dark:hover:text-white transition-all duration-200"
+              >
+                <IconGitHub />
+                {lbl.code}
+              </a>
+              <a
+                href={project.demo || "#"}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 px-4 py-2 rounded-lg border border-[var(--border)] bg-gradient-to-b from-[var(--inner-from)] to-[var(--inner-to)] text-sm text-gray-500 dark:text-gray-400 hover:border-[var(--border-hover)] hover:text-[#111] dark:hover:text-white transition-all duration-200"
+              >
+                <IconExternalLink />
+                {lbl.demo}
+              </a>
+            </>
+          )}
         </div>
       </div>
 
@@ -134,11 +197,15 @@ export default function ProjectDetailPage() {
               {project.gallery.map((img, i) => (
                 <div
                   key={i}
-                  className="h-28 rounded-lg border border-[var(--border)] bg-gradient-to-b from-[var(--card-from)] to-[var(--card-to)] flex items-center justify-center"
+                  className={`h-28 rounded-lg border border-[var(--border)] bg-gradient-to-b from-[var(--card-from)] to-[var(--card-to)] flex items-center justify-center overflow-hidden transition-opacity duration-200 ${img ? "cursor-zoom-in hover:opacity-90" : ""}`}
+                  onClick={() => img && setLightbox(img)}
                 >
-                  <svg className="w-6 h-6 text-gray-600 dark:text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3.75 18h16.5M3.75 4.5h16.5A1.5 1.5 0 0121.75 6v12a1.5 1.5 0 01-1.5 1.5H3.75A1.5 1.5 0 012.25 18V6a1.5 1.5 0 011.5-1.5z" />
-                  </svg>
+                  {img
+                    ? <img src={img} alt={`${project.title[lang]} ${i + 1}`} className="w-full h-full object-cover" />
+                    : <svg className="w-6 h-6 text-gray-600 dark:text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3.75 18h16.5M3.75 4.5h16.5A1.5 1.5 0 0121.75 6v12a1.5 1.5 0 01-1.5 1.5H3.75A1.5 1.5 0 012.25 18V6a1.5 1.5 0 011.5-1.5z" />
+                      </svg>
+                  }
                 </div>
               ))}
             </div>
@@ -175,6 +242,19 @@ export default function ProjectDetailPage() {
                 <p className="text-xs text-gray-500 dark:text-gray-400">{lbl.year}</p>
                 <p className="text-sm font-semibold text-[#111] dark:text-white mt-0.5">{project.year}</p>
               </div>
+              {project.company && (
+                <div>
+                  <p className="text-xs text-gray-500 dark:text-gray-400">{lbl.company}</p>
+                  <div className="flex items-center gap-2 mt-1">
+                    <img
+                      src={project.company.logo}
+                      alt={project.company.name}
+                      className="h-5 w-auto object-contain"
+                    />
+                    <p className="text-sm font-semibold text-[#111] dark:text-white">{project.company.name}</p>
+                  </div>
+                </div>
+              )}
             </div>
           </div>
 

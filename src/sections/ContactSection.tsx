@@ -101,7 +101,7 @@ export default function ContactSection() {
                   <GitHub size={16} />
                 </a>
                 <a
-                  href="https://linkedin.com/in/jesussosaj"
+                  href="https://linkedin.com/in/jesusjsosa"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-2.5 rounded-lg border border-[var(--border)] bg-gradient-to-b from-[var(--inner-from)] to-[var(--inner-to)] text-gray-500 dark:text-gray-400 hover:border-[var(--border-hover)] hover:text-[#111] dark:hover:text-white transition-all duration-200"

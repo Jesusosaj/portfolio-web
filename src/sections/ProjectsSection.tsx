@@ -53,8 +53,11 @@ export default function ProjectsSection() {
             className="flex flex-col rounded-xl border border-[var(--border)] bg-gradient-to-b from-[var(--card-from)] to-[var(--card-to)] overflow-hidden hover:border-[var(--border-hover)] transition-all duration-200"
           >
             {/* Imagen */}
-            <div className="h-40 bg-[var(--inner-to)] flex items-center justify-center">
-              <IconImage />
+            <div className="h-40 bg-[var(--inner-to)] flex items-center justify-center overflow-hidden">
+              {project.image
+                ? <img src={project.image} alt={project.title[lang]} className="w-full h-full object-cover" />
+                : <IconImage />
+              }
             </div>
 
             {/* Contenido */}

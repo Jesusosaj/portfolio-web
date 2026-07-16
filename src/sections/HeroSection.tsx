@@ -84,7 +84,7 @@ export default function HeroSection() {
           </Link>
           <span className="text-[10px] md:text-xs font-regular text-gray-500 dark:text-gray-400 tracking-widest uppercase">REVISA MIS</span>
           <span className="text-base md:text-lg font-bold text-[#111] dark:text-white">
-            Trabajos
+            Proyectos
             <div className="w-12 md:w-16 h-1 bg-[var(--accent)] rounded-full mb-1 mt-1"></div>
           </span>
         </Card>
