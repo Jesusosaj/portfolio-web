@@ -56,7 +56,7 @@ export const experienceItems = {
             company: "Amandau S.A",
             date: "nov. 2022 - dic. 2022",
             duration: "1 mes",
-            logo: "/images/amandau.png",
+            logo: "/images/amandau.webp",
             mode: "Presencial",
             stack: ["CAST", "Soporte Técnico", "Mantenimiento", "Gestion de Inventario"],
             achievements: [

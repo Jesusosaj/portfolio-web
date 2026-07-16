@@ -74,7 +74,7 @@ export default function HeroSection() {
           <Link href={"/projects"}>
             <div className="flex items-center justify-center relative bg-gradient-to-b from-[var(--inner-from)] to-[var(--inner-to)] border border-[var(--border)] rounded-4xl mb-2 md:mb-3 xl:mb-4 overflow-hidden hover:bg-gradient-to-b hover:from-[var(--inner-hover-from)] hover:to-[var(--inner-hover-to)] transition-colors duration-200 cursor-pointer">
               <Image
-                src="/images/projects.png"
+                src="/images/projects.webp"
                 alt="Proyectos"
                 width={500}
                 height={500}
