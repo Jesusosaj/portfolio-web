@@ -136,10 +136,10 @@ export default function ContactSection() {
             </div>
 
             {status === "success" && (
-              <p className="text-sm text-green-500">Mensaje enviado correctamente.</p>
+              <p className="text-sm text-green-500">{c.form.success}</p>
             )}
             {status === "error" && (
-              <p className="text-sm text-red-500">Hubo un error al enviar. Intentá de nuevo.</p>
+              <p className="text-sm text-red-500">{c.form.error}</p>
             )}
 
             <div className="flex justify-end">
@@ -149,7 +149,7 @@ export default function ContactSection() {
                 className="flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#111] dark:bg-white text-white dark:text-[#111] text-sm font-medium hover:opacity-90 transition-opacity cursor-pointer disabled:opacity-50"
               >
                 <IconSend />
-                {status === "loading" ? "Enviando..." : c.form.submit}
+                {status === "loading" ? c.form.sending : c.form.submit}
               </button>
             </div>
           </form>

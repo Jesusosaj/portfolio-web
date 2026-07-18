@@ -12,6 +12,9 @@ export const contactContent = {
       subject: "Asunto",
       message: "Mensaje",
       submit: "Enviar mensaje",
+      sending: "Enviando...",
+      success: "Mensaje enviado correctamente.",
+      error: "Hubo un error al enviar. Intentá de nuevo.",
     },
   },
   en: {
@@ -27,6 +30,9 @@ export const contactContent = {
       subject: "Subject",
       message: "Message",
       submit: "Send message",
+      sending: "Sending...",
+      success: "Message sent successfully.",
+      error: "Something went wrong. Please try again.",
     },
   },
 };

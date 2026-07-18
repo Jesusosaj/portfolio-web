@@ -16,11 +16,11 @@ function IconImage() {
 export default function ProjectsSection() {
   const { lang } = useLang();
   const filters = projectFilters[lang];
-  const [active, setActive] = useState(filters[0]);
+  const [activeIndex, setActiveIndex] = useState(0);
 
-  const filtered = active === filters[0]
+  const filtered = activeIndex === 0
     ? projects
-    : projects.filter((p) => p.tag === active);
+    : projects.filter((p) => p.tags.includes(filters[activeIndex]));
 
   return (
     <section id="projects" className="py-20">
@@ -28,12 +28,12 @@ export default function ProjectsSection() {
       {/* Filtros */}
       <div className="flex items-center justify-between mb-8">
         <div className="flex gap-2 flex-wrap">
-          {filters.map((f) => (
+          {filters.map((f, i) => (
             <button
               key={f}
-              onClick={() => setActive(f)}
+              onClick={() => setActiveIndex(i)}
               className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-all duration-200 cursor-pointer border ${
-                active === f
+                activeIndex === i
                   ? "bg-[#111] dark:bg-white text-white dark:text-[#111] border-transparent"
                   : "border-[var(--border)] bg-gradient-to-b from-[var(--inner-from)] to-[var(--inner-to)] text-gray-500 dark:text-gray-400 hover:border-[var(--border-hover)]"
               }`}

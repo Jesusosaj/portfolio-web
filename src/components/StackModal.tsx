@@ -6,8 +6,8 @@ import { stackItems } from "@/data/stack";
 import { useLang } from "@/context/LangContext";
 
 const labels = {
-  es: { title: "Stack tecnológico", button: "Ver todas las tecnologías" },
-  en: { title: "Tech stack", button: "View all technologies" },
+  es: { title: "Stack tecnológico", button: "Ver todas las tecnologías", groups: { "Backend": "Backend", "Base de Datos": "Base de Datos", "DevOps y nube": "DevOps y nube", "Frontend": "Frontend", "Otros": "Otros" } },
+  en: { title: "Tech stack",        button: "View all technologies",     groups: { "Backend": "Backend", "Base de Datos": "Databases",           "DevOps y nube": "DevOps & Cloud",  "Frontend": "Frontend", "Otros": "Other" } },
 };
 
 const groupOrder = ["Backend", "Base de Datos", "DevOps y nube", "Frontend", "Otros"];
@@ -64,7 +64,7 @@ export function StackModal() {
             <div className="flex flex-col gap-4">
               {Object.entries(grouped).map(([group, items]) => (
                 <div key={group}>
-                  <p className="text-xs text-gray-500 dark:text-gray-400 mb-2">{group}</p>
+                  <p className="text-xs text-gray-500 dark:text-gray-400 mb-2">{lbl.groups[group as keyof typeof lbl.groups]}</p>
                   <div className="flex flex-wrap gap-2 cursor-pointer">
                     {items.map((item) => (
                       <div

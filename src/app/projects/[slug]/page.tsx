@@ -74,8 +74,8 @@ export default function ProjectDetailPage() {
   const project = projects[index];
 
   const labels = {
-    es: { back: "Volver a proyectos", about: "Sobre el proyecto", features: "Funcionalidades clave", gallery: "Galería", details: "Detalles", role: "Rol", year: "Año", stack: "Stack", code: "Código", demo: "Ver demo", private: "Proyecto privado", company: "Empresa" },
-    en: { back: "Back to projects",   about: "About the project", features: "Key features",          gallery: "Gallery",  details: "Details",  role: "Role", year: "Year", stack: "Stack", code: "Code",   demo: "Live demo",  private: "Private project",  company: "Company"  },
+    es: { back: "Volver a proyectos", about: "Sobre el proyecto", features: "Funcionalidades clave", gallery: "Galería", details: "Detalles", role: "Rol", year: "Año", stack: "Stack", code: "Código", demo: "Ver demo", company: "Empresa" },
+    en: { back: "Back to projects",   about: "About the project", features: "Key features",          gallery: "Gallery",  details: "Details",  role: "Role", year: "Year", stack: "Stack", code: "Code",   demo: "Live demo",  company: "Company"  },
   };
   const lbl = labels[lang];
 
@@ -130,18 +130,11 @@ export default function ProjectDetailPage() {
           <h1 className="text-xl font-bold text-[#111] dark:text-white">{project.title[lang]}</h1>
           <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">{project.description[lang]}</p>
         </div>
-        <div className="flex gap-2 flex-shrink-0">
-          {project.private ? (
-            <span className="flex items-center gap-2 px-4 py-2 rounded-lg border border-[var(--border)] bg-gradient-to-b from-[var(--inner-from)] to-[var(--inner-to)] text-sm text-gray-500 dark:text-gray-400">
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
-              </svg>
-              {lbl.private}
-            </span>
-          ) : (
-            <>
+        {!project.private && (project.github || project.demo) && (
+          <div className="flex gap-2 flex-shrink-0">
+            {project.github && (
               <a
-                href={project.github || "#"}
+                href={project.github}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 px-4 py-2 rounded-lg border border-[var(--border)] bg-gradient-to-b from-[var(--inner-from)] to-[var(--inner-to)] text-sm text-gray-500 dark:text-gray-400 hover:border-[var(--border-hover)] hover:text-[#111] dark:hover:text-white transition-all duration-200"
@@ -149,8 +142,10 @@ export default function ProjectDetailPage() {
                 <IconGitHub />
                 {lbl.code}
               </a>
+            )}
+            {project.demo && (
               <a
-                href={project.demo || "#"}
+                href={project.demo}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 px-4 py-2 rounded-lg border border-[var(--border)] bg-gradient-to-b from-[var(--inner-from)] to-[var(--inner-to)] text-sm text-gray-500 dark:text-gray-400 hover:border-[var(--border-hover)] hover:text-[#111] dark:hover:text-white transition-all duration-200"
@@ -158,9 +153,9 @@ export default function ProjectDetailPage() {
                 <IconExternalLink />
                 {lbl.demo}
               </a>
-            </>
-          )}
-        </div>
+            )}
+          </div>
+        )}
       </div>
 
       {/* Contenido — 2 columnas */}
@@ -191,25 +186,20 @@ export default function ProjectDetailPage() {
           </div>
 
           {/* Galería */}
-          <div>
+          {project.gallery.some((img) => img !== null) && <div>
             <p className="text-xs text-gray-500 dark:text-gray-400 mb-3">{lbl.gallery}</p>
             <div className="grid grid-cols-3 gap-3">
-              {project.gallery.map((img, i) => (
+              {project.gallery.filter((img): img is string => img !== null).map((img, i) => (
                 <div
                   key={i}
-                  className={`h-28 rounded-lg border border-[var(--border)] bg-gradient-to-b from-[var(--card-from)] to-[var(--card-to)] flex items-center justify-center overflow-hidden transition-opacity duration-200 ${img ? "cursor-zoom-in hover:opacity-90" : ""}`}
-                  onClick={() => img && setLightbox(img)}
+                  className="h-28 rounded-lg border border-[var(--border)] bg-gradient-to-b from-[var(--card-from)] to-[var(--card-to)] flex items-center justify-center overflow-hidden cursor-zoom-in hover:opacity-90 transition-opacity duration-200"
+                  onClick={() => setLightbox(img)}
                 >
-                  {img
-                    ? <img src={img} alt={`${project.title[lang]} ${i + 1}`} className="w-full h-full object-cover" />
-                    : <svg className="w-6 h-6 text-gray-600 dark:text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1}>
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3.75 18h16.5M3.75 4.5h16.5A1.5 1.5 0 0121.75 6v12a1.5 1.5 0 01-1.5 1.5H3.75A1.5 1.5 0 012.25 18V6a1.5 1.5 0 011.5-1.5z" />
-                      </svg>
-                  }
+                  <img src={img} alt={`${project.title[lang]} ${i + 1}`} className="w-full h-full object-cover" />
                 </div>
               ))}
             </div>
-          </div>
+          </div>}
         </div>
 
         {/* Columna derecha */}

@@ -7,7 +7,7 @@ export const aboutContent = {
     ],
     stats: [
       { value: "3+", label: "años de exp." },
-      { value: "10+", label: "proyectos participados" },
+      { value: "10+", label: "tecnologías conocidas" },
     ],
     chips: ["Backend first", "Full stack cuando se necesita", "Disponible para nuevas oportunidades"],
     trajectoryTitle: "Trayectoria",
@@ -34,7 +34,7 @@ export const aboutContent = {
     ],
     stats: [
       { value: "3+", label: "years of exp." },
-      { value: "10+", label: "projects participated" },
+      { value: "10+", label: "known technologies" },
     ],
     chips: ["Backend first", "Full stack when needed", "Open to new opportunities"],
     trajectoryTitle: "Timeline",

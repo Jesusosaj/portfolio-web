@@ -2,10 +2,10 @@ export const experienceItems = {
     es: [
         {
             title: "Desarrollador Backend",
-            company: "CLT S.A",
+            company: "Banco Continental S.A.E.C.A. | CLT S.A",
             date: "dic. 2024 - Presente",
             duration: "1 año y 8 meses",
-            logo: "/images/cltsa.webp",
+            logo: "/images/conti-clt.webp",
             mode: "Híbrida",
             stack: [".NET", "Docker", "Kubernetes", "Azure", "Oracle PL/SQL"],
             achievements: [
@@ -72,10 +72,10 @@ export const experienceItems = {
     en: [
         {
             title: "Backend Developer",
-            company: "CLT S.A",
+            company: "Banco Continental S.A.E.C.A. | CLT S.A",
             date: "Dec. 2024 - Present",
             duration: "1 year and 8 months",
-            logo: "/images/cltsa.webp",
+            logo: "/images/conti-clt.webp",
             mode: "Hybrid",
             stack: [".NET", "Docker", "Kubernetes", "Azure", "Oracle PL/SQL"],
             achievements: [
