@@ -16,7 +16,7 @@ const heroContent = {
     status:          "Disponible",
     role:            "DESARROLLADOR DE SOFTWARE",
     description:     "Especialista en Backend, capaz de moverme por todo el stack cuando se necesita.",
-    descriptionTablet: "Soy Desarrollador de Software y estudiante de Ing. Informática.",
+    descriptionTablet: "Especialista en Backend, capaz de moverme por todo el stack cuando se necesita.",
     visitMy:         "VISITA MIS",
     profiles:        "Perfiles",
     checkMy:         "REVISA MIS",
