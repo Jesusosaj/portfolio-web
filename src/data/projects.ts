@@ -200,4 +200,42 @@ export const projects = [
     private: false,
     company: null,
   },
+  {
+    slug:        "procesadora-transferencias",
+    title:       { es: "Procesador de Transferencias", en: "Transfer Processing System" },
+    description: {
+      es: "Mini simulación de procesamiento de transferencias con Hangfire para la ejecución de trabajos en segundo plano, con manejo de estados, montos y validaciones internas.",
+      en: "Small simulation of transfer processing using Hangfire for background job execution, with status management, amounts, and internal validations.",
+    },
+    fullDescription: {
+      es: "Proyecto personal hecho en .NET que simula el procesamiento de transferencias utilizando Hangfire para la ejecución de trabajos en segundo plano. Cada transferencia pasa por distintos estados durante su ciclo de vida (pendiente, en proceso, completada, fallida), con validaciones internas sobre montos y condiciones antes de ser procesada. El objetivo fue explorar y entender el manejo de jobs en background con Hangfire, control de estados y reglas de negocio propias de un sistema de procesamiento asíncrono.",
+      en: "Personal project built with .NET that simulates transfer processing using Hangfire for background job execution. Each transfer moves through different states during its lifecycle (pending, processing, completed, failed), with internal validations on amounts and conditions before being processed. The goal was to explore and understand background job handling with Hangfire, state management, and business rules typical of an asynchronous processing system.",
+    },
+    features: {
+      es: [
+        "Procesamiento de transferencias mediante trabajos en segundo plano con Hangfire",
+        "Manejo de estados del ciclo de vida de cada transferencia",
+        "Validaciones internas sobre montos y condiciones antes del procesamiento",
+        "Procesamiento asíncrono de transferencias",
+        "Desarrollado con .NET 10",
+      ],
+      en: [
+        "Transfer processing through background jobs with Hangfire",
+        "State management across each transfer's lifecycle",
+        "Internal validations on amounts and conditions before processing",
+        "Asynchronous transfer processing",
+        "Built with .NET 10",
+      ],
+    },
+    image:   "/images/projects/hangfire/portada.png",
+    gallery: [null, null, null],
+    stack:   [".NET", "C#", "Hangfire", "Oracle PL/SQL", "Swagger"],
+    tags:    [".NET", "Oracle PL/SQL"],
+    role:    { es: "Proyecto Personal", en: "Personal Project" },
+    year:    "2026",
+    github:  "https://github.com/Jesusosaj/ms-transferencias",
+    demo:    "",
+    private: false,
+    company: null,
+  },
 ];
